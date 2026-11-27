@@ -7,6 +7,7 @@ import {
   HiHeart,
 } from 'react-icons/hi';
 import { getBlogBySlug, getBlogs } from '../api/Blog';
+import { recordPageView } from '../api/analytics';
 import Spinner from '../components/Spinner';
 
 const isSafeExternalLink = (link) => {
@@ -85,6 +86,12 @@ const PostDetail = () => {
         const singlePost = data?.blog || data;
 
         setPost(singlePost);
+
+        if (singlePost?._id) {
+          recordPageView(singlePost._id).catch((analyticsError) => {
+            console.error('Failed to record article view:', analyticsError);
+          });
+        }
 
         const allBlogs = await getBlogs();
 

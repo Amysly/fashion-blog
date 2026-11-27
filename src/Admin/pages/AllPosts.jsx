@@ -213,15 +213,15 @@ export default function AllPosts() {
                 />
               </div>
 
-              {/* Name */}
+              {/* Description */}
               <div>
                 <label className="block text-xs font-semibold text-slate-600 uppercase mb-1">
                 Description
                 </label>
-                <input
-                  type="text"
+                <textarea
                   value={editFormData.description}
-                  onChange={(e) => setEditFormData({ ...editFormData, name: e.target.value })}
+                  rows={12}
+                  onChange={(e) => setEditFormData({ ...editFormData, description: e.target.value })}
                   className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#034078]"
                 />
               </div>

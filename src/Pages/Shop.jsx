@@ -97,9 +97,10 @@ const Shop = ({ limit }) => {
                       />
                     </Link>
                   </div>
-                  <p className="font-label-caps text-label-small md:text-label-caps  tracking-widest text-on-surface">
-                    {title}
-                  </p>
+                  <p className="font-label-caps text-label-small md:text-label-caps 
+                  tracking-widest text-on-surface line-clamp-1">
+                  {title}
+                </p>
                   <p className="text-secondary mt-1 font-body-sm md:font-body-md">
                      {price}
                   </p>

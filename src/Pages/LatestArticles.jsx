@@ -73,10 +73,9 @@ const LatestArticles = () => {
                 const id = post._id || post.id;
                 return (
                   <article key={id} className="flex flex-col md:flex-row gap-8 group">
-                    <div className="md:w-1/2 aspect-[4/4] overflow-hidden rounded-xl delicate-shadow bg-surface-variant/20">
+                    <div className="md:w-1/2 aspect-auto overflow-hidden rounded-xl delicate-shadow bg-surface-variant/20">
                       <img
-                        className="w-full h-auto object-cover group-hover:scale-105 
-                        transition-transform duration-700"
+                        className="w-full h-full object-cover object-center"
                         src={post.image}
                         alt={post.title}
                       />

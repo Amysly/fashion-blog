@@ -12,10 +12,25 @@ const authHeader = () => ({
   },
 });
 
-export const recordPageView = async (postId, visitorId) => {
+const getVisitorId = () => {
+  const storageKey = "fashion-blog-visitor-id";
+  const storedVisitorId = window.localStorage.getItem(storageKey);
+
+  if (storedVisitorId) {
+    return storedVisitorId;
+  }
+
+  const visitorId =
+    window.crypto?.randomUUID?.() ||
+    `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  window.localStorage.setItem(storageKey, visitorId);
+  return visitorId;
+};
+
+export const recordPageView = async (postId) => {
   const response = await axios.post(`${ANALYTICS_API}/page-view`, {
     postId,
-    visitorId,
+    visitorId: getVisitorId(),
   });
 
   return response.data;
