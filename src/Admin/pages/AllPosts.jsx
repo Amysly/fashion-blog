@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { X, AlertTriangle, Upload, Image as ImageIcon } from 'lucide-react';
 import { getBlogs, deleteBlog, updateBlog } from '../../api/Blog';
 import SearchInput from '../components/SearchInput';
@@ -65,14 +65,14 @@ export default function AllPosts() {
   };
 
   const handleImageFileChange = (e) => {
-    const file = e.target.files[0];
+    const file = e.target.files?.[0];
     if (file) {
       const previewUrl = URL.createObjectURL(file);
-      setEditFormData({
-        ...editFormData,
+      setEditFormData((prev) => ({
+        ...prev,
         image: previewUrl,
         imageFile: file,
-      });
+      }));
     }
   };
 
@@ -82,11 +82,30 @@ export default function AllPosts() {
 
     setIsUpdating(true);
     try {
-      const updatedData = await updateBlog(postToEdit._id, editFormData);
+      const payload = new FormData();
+      payload.append('title', editFormData.title);
+      payload.append('description', editFormData.description);
+      payload.append('link', editFormData.link);
+      payload.append('category', editFormData.category);
+      if (editFormData.imageFile) {
+        payload.append('image', editFormData.imageFile);
+      } else {
+        payload.append('image', editFormData.image);
+      }
+
+      const updatedData = await updateBlog(postToEdit._id, payload);
       setPosts((prev) =>
         prev.map((post) =>
           post._id === postToEdit._id
-            ? { ...post, ...editFormData, ...(updatedData || {}) }
+            ? {
+                ...post,
+                ...updatedData,
+                title: editFormData.title,
+                description: editFormData.description,
+                link: editFormData.link,
+                category: editFormData.category,
+                image: updatedData?.image || (editFormData.imageFile ? post.image : editFormData.image),
+              }
             : post
         )
       );
@@ -296,7 +315,11 @@ export default function AllPosts() {
                   type="url"
                   placeholder="Or paste image URL here..."
                   value={editFormData.image.startsWith('blob:') ? '' : editFormData.image}
-                  onChange={(e) => setEditFormData({ ...editFormData, image: e.target.value })}
+                  onChange={(e) => setEditFormData((prev) => ({
+                    ...prev,
+                    image: e.target.value,
+                    imageFile: null,
+                  }))}
                   className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:border-[#034078]"
                 />
               </div>

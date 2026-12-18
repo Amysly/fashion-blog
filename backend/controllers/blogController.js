@@ -17,14 +17,14 @@ const ensureValidBlogId = (id, res) => {
   }
 };
 
-const validatePostLink = (value, res) => {
+const validatePostLink = (value, res, field = "link") => {
   if (value === undefined || value === null || value === "") {
     return "";
   }
 
   if (typeof value !== "string") {
     res.status(400);
-    throw new Error("Please provide a valid HTTP or HTTPS link");
+    throw new Error(`Please provide a valid HTTP or HTTPS ${field}`);
   }
 
   const link = value.trim();
@@ -42,7 +42,7 @@ const validatePostLink = (value, res) => {
   }
 
   res.status(400);
-  throw new Error("Please provide a valid HTTP or HTTPS link");
+  throw new Error(`Please provide a valid HTTP or HTTPS ${field}`);
 };
 
 // @desc    Get all blogs
@@ -158,6 +158,8 @@ const updateBlog = asyncHandler(async (req, res) => {
   if (req.file) {
     const result = await uploadToCloudinary(req.file.buffer);
     image = result.secure_url;
+  } else if (req.body.image !== undefined) {
+    image = validatePostLink(req.body.image, res, "image URL");
   }
 
   blog.title = req.body.title || blog.title;
